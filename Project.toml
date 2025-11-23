@@ -1,0 +1,22 @@
+name = "NuclearDepletion"
+uuid = "39bf851d-3040-4bb3-b11c-291a1abe8748"
+version = "0.1.0"
+authors = ["Anand Jain <anandj@uchicago.edu>"]
+
+[deps]
+Catlab = "134e5e36-593f-5add-ad60-77f754baafbe"
+DynamicQuantities = "06fc5a27-2a28-4c7c-a15d-362465fb6821"
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+ModelingToolkit = "961ee093-0014-501f-94e3-6117800e7a78"
+OrdinaryDiffEq = "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+
+[compat]
+Catlab = "0.17.2"
+DynamicQuantities = "1.10.0"
+JSON3 = "1.14.3"
+LinearAlgebra = "1.12.0"
+ModelingToolkit = "10.29.0"
+OrdinaryDiffEq = "6.103.0"
+SparseArrays = "1.12.0"
