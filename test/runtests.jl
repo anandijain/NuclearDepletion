@@ -393,4 +393,6 @@ function f(du, u, p, t)
     du .= p * u
 end
 prob = ODEProblem(f,ones(nvars), (0, 10), A)
+@mtkcompile sys = modelingtoolkitize(prob);
+sparseprob = ODEProblem(sys, Pair[], (0.0, 11.5), jac=true, sparse=true)
 sol = solve(prob)

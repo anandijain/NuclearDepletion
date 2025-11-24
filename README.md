@@ -2,9 +2,6 @@
 
 see test/runtests.jl for code
 
-## plan
-* for each dm create the formula that defines the edges of the graph 
-
 ## choices
 * restricting to "observed" decaymodes
 * if no halflife and has decaymode => short or zero HL (skip the node in graph). There are NO cases that have no HL and no DM
@@ -23,15 +20,16 @@ see test/runtests.jl for code
     - it also is the case that these dup gnd states occur later in the ordering of levels, so 
     we should be able to ignore IT completely and just use the first energy level for each nuclide
 * 250Cm there exists gnd state principal energy level where SF is the only decay mode (ill defined edge)
-* 6H is the only case where there is a nonstable halflife, but no listed decaymodes. so we set T12 => 0 
+* 6H is the only case where there is a nonstable halflife, but no listed decaymodes. so we set T12 => 0 (this never actually got done)
 ## todo 
 * half life dynamic range
 * add in the IT decaymodes and non gnd state nuclides 
 * sort the nuclides in a way to make the matrix triangular
-* STOP skipping the Inf rate decays and do the closure thing where you skip the node 
+* **STOP** skipping the Inf rate decays and do the closure thing where you skip the node 
 * find a computer big enough to simulate or figure out a way to get mtk to compile out all the unnecesary stuff. 
 * be able to easily take induced subgraphs and simulate individual decay chains
     - if mtk specializes on u0 then this would be automatic i think 
+* try the sparse and jac args 
 
 ## questions
 * is it always the case that a non ground state "level" does "IT" (isomeric transition) to go to the ground state, or not. and inversely is IT only done in non ground state  
@@ -40,6 +38,7 @@ see test/runtests.jl for code
     - **There are 6 levels with gnd state IT decaymodes**
 
 ## tally of observed decay modes:
+```
 julia> tly = tally(arr)
 35-element Vector{Pair{Any, Int64}}:
    "β⁻" => 1604
@@ -77,8 +76,9 @@ julia> tly = tally(arr)
  "34SI" => 1
   "20O" => 1
   "εɑp" => 1
-
+```
 ## halflife unit tally 
+```
   13-element Vector{Pair{String, Int64}}:
    "s" => 1192
   "ms" => 890
@@ -93,6 +93,6 @@ julia> tly = tally(arr)
   "eV" => 2
   "fs" => 1
   "ps" => 1
-
+```
 if the unit contains "eV" we set hl to zero,
 we reparse m=>min, y=>yr, 
